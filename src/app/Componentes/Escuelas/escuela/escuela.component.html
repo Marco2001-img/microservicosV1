@@ -1,0 +1,115 @@
+<div class="container mt-4">
+  <h2 class="text-center">Lista de Escuelas</h2>
+
+  <div class="input-group mb-3">
+    <input type="number" class="form-control" placeholder="Buscar materias y profesores por ID de escuela"
+           [(ngModel)]="idEscuelaBuscada">
+    <button class="btn btn-primary" (click)="buscarDatos()">Buscar</button>
+  </div>
+
+  <!-- Lista de materias -->
+  <div *ngIf="materias && materias.length > 0" class="mt-4">
+    <h4 class="text-center">Materias de la Escuela {{ idEscuelaBuscada }}</h4>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>ID Materia</th>
+          <th>Nombre</th>
+          <th>Grado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let m of materias">
+          <td>{{ m.idMateria }}</td>
+          <td>{{ m.nombre }}</td>
+          <td>{{ m.grado }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Mensaje si no hay materias -->
+  <div *ngIf="materias && materias.length === 0" class="alert alert-info mt-3">
+    No hay materias registradas para esta escuela.
+  </div>
+
+  <!-- Mensaje de error materias -->
+  <div *ngIf="mensajeErrorMaterias" class="alert alert-danger mt-3">
+    {{ mensajeErrorMaterias }}
+  </div>
+
+  <!-- Lista de profesores -->
+  <div *ngIf="profesores && profesores.length > 0" class="mt-4">
+    <h4 class="text-center">Profesores de la Escuela {{ idEscuelaBuscada }}</h4>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>ID Profesor</th>
+          <th>Nombre</th>
+          <th>Apellido Paterno</th>
+          <th>Apellido Materno</th>
+          <th>Contacto</th>
+          <th>Materia</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of profesores">
+          <td>{{ p.idProfesor }}</td>
+          <td>{{ p.nombre }}</td>
+          <td>{{ p.aPaterno }}</td>
+          <td>{{ p.aMaterno }}</td>
+          <td>{{ p.contacto }}</td>
+          <td>{{ p.materia }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Mensaje si no hay profesores -->
+  <div *ngIf="profesores && profesores.length === 0" class="alert alert-info mt-3">
+    No hay profesores registrados para esta escuela.
+  </div>
+
+  <!-- Mensaje de error profesores -->
+  <div *ngIf="mensajeErrorProfesores" class="alert alert-danger mt-3">
+    {{ mensajeErrorProfesores }}
+  </div>
+</div>
+
+
+
+
+<div class="container">
+  <div class="row">
+    <div class="col-10">
+
+      <!-- Mensaje si no hay datos -->
+      <div *ngIf="escuela.length === 0" class="alert alert-warning mt-3">
+        No hay escuelas registradas.
+      </div>
+
+      <!-- Tabla de escuelas -->
+      <table *ngIf="escuela.length > 0" class="table table-striped mt-3">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Acciones</th>
+
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let e of escuela">
+            <td>{{ e.idEscuela }}</td>
+            <td>{{ e.nombre }}</td>
+            <td>
+              <button class="btn btn-warning btn-sm" (click)="editarButon(e)"><i class="bi bi-pencil-square"></i></button>
+              <button class="btn btn-danger btn-sm" (click)="eliminarButtom(e.idEscuela)"><i class="bi bi-x-lg"></i></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+

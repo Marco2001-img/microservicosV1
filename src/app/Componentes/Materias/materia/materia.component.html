@@ -1,0 +1,48 @@
+<div class="container mt-5">
+  <h2>Registrar Materia</h2>
+
+  <form (ngSubmit)="guardar()" #materiaForm="ngForm" class="mt-4">
+    <!-- Nombre -->
+    <div class="mb-3">
+      <label for="nombre" class="form-label">Nombre de la Materia</label>
+      <input
+        type="text"
+        id="nombre"
+        class="form-control"
+        name="nombre"
+        required
+        [(ngModel)]="materia.nombre"
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="escuela" class="form-label">Escuela</label>
+      <input
+        type="text"
+        id="escuela"
+        class="form-control"
+        name="escuela"
+        required
+        [(ngModel)]="materia.escuela"
+      />
+    </div>
+
+    <!-- Grado -->
+    <div class="mb-3">
+      <label for="grado" class="form-label">Grado</label>
+      <input
+        type="text"
+        id="grado"
+        class="form-control"
+        name="grado"
+        required
+        [(ngModel)]="materia.grado"
+      />
+    </div>
+
+    <!-- Botón Guardar -->
+    <button type="submit" class="btn btn-success" [disabled]="materiaForm.invalid">
+      Guardar Materia
+    </button>
+  </form>
+</div>

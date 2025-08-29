@@ -1,0 +1,98 @@
+<div class="container mt-4">
+  <h2>Registrar Alumno</h2>
+
+  <form (ngSubmit)="guardar()" #alumnoForm="ngForm">
+
+    <div class="mb-3">
+      <label for="matricula" class="form-label">Matrícula</label>
+      <input
+        type="number"
+        class="form-control"
+        id="matricula"
+        name="matricula"
+        [(ngModel)]="alumno.matricula"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="nombre" class="form-label">Nombre</label>
+      <input
+        type="text"
+        class="form-control"
+        id="nombre"
+        name="nombre"
+        [(ngModel)]="alumno.nombre"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="aPaterno" class="form-label">Apellido Paterno</label>
+      <input
+        type="text"
+        class="form-control"
+        id="aPaterno"
+        name="aPaterno"
+        [(ngModel)]="alumno.aPaterno"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="aMaterno" class="form-label">Apellido Materno</label>
+      <input
+        type="text"
+        class="form-control"
+        id="aMaterno"
+        name="aMaterno"
+        [(ngModel)]="alumno.aMaterno"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="edad" class="form-label">Edad</label>
+      <input
+        type="number"
+        class="form-control"
+        id="edad"
+        name="edad"
+        [(ngModel)]="alumno.edad"
+        required
+        min="1"
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="grado" class="form-label">Grado</label>
+      <input
+        type="number"
+        class="form-control"
+        id="grado"
+        name="grado"
+        [(ngModel)]="alumno.grado"
+        required
+        min="1"
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="escuela" class="form-label">Escuela (ID)</label>
+      <input
+        type="number"
+        class="form-control"
+        id="escuela"
+        name="escuela"
+        [(ngModel)]="alumno.escuela"
+        required
+        min="1"
+      />
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="!alumnoForm.form.valid">
+      Guardar
+    </button>
+
+  </form>
+</div>

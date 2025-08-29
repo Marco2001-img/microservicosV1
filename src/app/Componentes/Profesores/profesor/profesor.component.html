@@ -1,0 +1,56 @@
+<div class="container mt-4">
+  <h2>Lista de Profesores</h2>
+
+  <!-- Buscador por ID de profesor -->
+  <div class="input-group mb-3">
+    <input type="number" class="form-control" placeholder="Buscar profesor por ID"
+           [(ngModel)]="idProfesorBuscado">
+    <button class="btn btn-primary" (click)="buscarProfesor()">Buscar</button>
+    <button class="btn btn-secondary ms-2" (click)="listarProfesor()">Ver todos</button>
+  </div>
+
+  <!-- Mensaje de error si ocurre -->
+  <div *ngIf="mensajeErrorProfesor" class="alert alert-danger mt-3">
+    {{ mensajeErrorProfesor }}
+  </div>
+
+  <!-- Tabla de profesores -->
+  <table class="table table-bordered table-hover mt-3" *ngIf="profesor.length > 0">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Apellido Paterno</th>
+        <th>Apellido Materno</th>
+        <th>Contacto</th>
+        <th>Escuela</th>
+        <th>Materia</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let prof of profesor; trackBy: trackByDepaId">
+        <td>{{ prof.idProfesor }}</td>
+        <td>{{ prof.nombre }}</td>
+        <td>{{ prof.aPaterno }}</td>
+        <td>{{ prof.aMaterno }}</td>
+        <td>{{ prof.contacto }}</td>
+        <td>{{ prof.escuela }}</td>
+        <td>{{ prof.materia }}</td>
+        <td>
+          <button class="btn btn-primary btn-sm me-2" (click)="editarButon(prof)">
+            Editar
+          </button>
+          <button class="btn btn-danger btn-sm" (click)="eliminarButtom(prof.idProfesor)">
+            Eliminar
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Mensaje si no hay profesores (pero sin errores) -->
+  <div *ngIf="profesor.length === 0 && !mensajeErrorProfesor" class="alert alert-info mt-3">
+    No hay profesores registrados.
+  </div>
+</div>

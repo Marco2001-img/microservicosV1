@@ -1,0 +1,108 @@
+<div class="container mt-4">
+  <h2>Registrar Profesor</h2>
+  <form (ngSubmit)="guardar()" #profesorForm="ngForm">
+    <div class="mb-3">
+      <label for="nombre" class="form-label">Nombre</label>
+      <input
+        type="text"
+        id="nombre"
+        class="form-control"
+        required
+        [(ngModel)]="profesor.nombre"
+        name="nombre"
+        #nombre="ngModel"
+      />
+      <div *ngIf="nombre.invalid && nombre.touched" class="text-danger">
+        El nombre es obligatorio.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="aPaterno" class="form-label">Apellido Paterno</label>
+      <input
+        type="text"
+        id="aPaterno"
+        class="form-control"
+        required
+        [(ngModel)]="profesor.aPaterno"
+        name="aPaterno"
+        #aPaterno="ngModel"
+      />
+      <div *ngIf="aPaterno.invalid && aPaterno.touched" class="text-danger">
+        El apellido paterno es obligatorio.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="aMaterno" class="form-label">Apellido Materno</label>
+      <input
+        type="text"
+        id="aMaterno"
+        class="form-control"
+        required
+        [(ngModel)]="profesor.aMaterno"
+        name="aMaterno"
+        #aMaterno="ngModel"
+      />
+      <div *ngIf="aMaterno.invalid && aMaterno.touched" class="text-danger">
+        El apellido materno es obligatorio.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="contacto" class="form-label">Contacto</label>
+      <input
+        type="number"
+        id="contacto"
+        class="form-control"
+        required
+        [(ngModel)]="profesor.contacto"
+        name="contacto"
+        #contacto="ngModel"
+      />
+      <div *ngIf="contacto.invalid && contacto.touched" class="text-danger">
+        El contacto es obligatorio.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="escuela" class="form-label">Escuela</label>
+      <input
+        type="number"
+        id="escuela"
+        class="form-control"
+        required
+        [(ngModel)]="profesor.escuela"
+        name="escuela"
+        #escuela="ngModel"
+      />
+      <div *ngIf="escuela.invalid && escuela.touched" class="text-danger">
+        La escuela es obligatoria.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="materia" class="form-label">Materia</label>
+      <input
+        type="number"
+        id="materia"
+        class="form-control"
+        required
+        [(ngModel)]="profesor.materia"
+        name="materia"
+        #materia="ngModel"
+      />
+      <div *ngIf="materia.invalid && materia.touched" class="text-danger">
+        La materia es obligatoria.
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      class="btn btn-primary"
+      [disabled]="profesorForm.invalid"
+    >
+      Guardar
+    </button>
+  </form>
+</div>

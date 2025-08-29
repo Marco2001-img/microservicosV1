@@ -1,0 +1,57 @@
+<div class="container mt-4">
+  <h2>Lista de Materias</h2>
+
+  <!-- Buscador por ID de materia -->
+  <div class="input-group mb-3">
+    <input
+      type="number"
+      class="form-control"
+      placeholder="Buscar materia por ID"
+      [(ngModel)]="idMateriaBuscada"
+    />
+    <button class="btn btn-primary" (click)="buscarMateria()">Buscar</button>
+    <button class="btn btn-secondary ms-2" (click)="listarMateria()">Ver todos</button>
+  </div>
+
+  <!-- Mensaje de error -->
+  <div *ngIf="mensajeErrorMateria" class="alert alert-danger">
+    {{ mensajeErrorMateria }}
+  </div>
+
+  <table class="table table-bordered table-hover mt-3">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Escuela</th>
+        <th>Grado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let mat of materia; trackBy: trackByDepaId">
+        <td>{{ mat.idMateria }}</td>
+        <td>{{ mat.nombre }}</td>
+        <td>{{ mat.escuela }}</td>
+        <td>{{ mat.grado }}</td>
+        <td>
+          <button
+            class="btn btn-primary btn-sm me-2"
+            (click)="editarButon(mat)"
+          >
+            Editar
+          </button>
+          <button
+            class="btn btn-danger btn-sm"
+            (click)="eliminarButtom(mat.idMateria)"
+          >
+            Eliminar
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="materia.length === 0 && !mensajeErrorMateria">
+        <td colspan="5" class="text-center">No hay materias registradas.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
